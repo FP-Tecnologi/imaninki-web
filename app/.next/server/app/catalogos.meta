@@ -1,0 +1,35 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/catalogos/layout,_N_T_/catalogos/page,_N_T_/catalogos"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/catalogos/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 64,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/867b3933beb72d3a6b3bfff7add0de9315e5b4a951d297be46a426205cf7ebab/$/catalogos",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/catalogos/page"
+    },
+    "isFallback": false
+  }
+}

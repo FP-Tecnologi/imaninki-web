@@ -1,0 +1,305 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    },
+    {
+      "source": "/legal/reclamaciones",
+      "destination": "/libro-de-reclamaciones",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/legal/reclamaciones(?:/)?$"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/:path*",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(self), usb=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self' https://admin.fptecnologi.com http://localhost:3000"
+        }
+      ],
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    },
+    {
+      "source": "/brand/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ],
+      "regex": "^/brand(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    },
+    {
+      "source": "/clientes/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ],
+      "regex": "^/clientes(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    },
+    {
+      "source": "/fotos/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ],
+      "regex": "^/fotos(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    }
+  ],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/api/archivos/[marca]/[carpeta]/[archivo]",
+      "regex": "^/api/archivos/([^/]+?)/([^/]+?)/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPmarca": "nxtPmarca",
+        "nxtPcarpeta": "nxtPcarpeta",
+        "nxtParchivo": "nxtParchivo"
+      },
+      "namedRegex": "^/api/archivos/(?<nxtPmarca>[^/]+?)/(?<nxtPcarpeta>[^/]+?)/(?<nxtParchivo>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/cms/[pagina]",
+      "regex": "^/api/cms/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPpagina": "nxtPpagina"
+      },
+      "namedRegex": "^/api/cms/(?<nxtPpagina>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/hub/tickets/[accion]",
+      "regex": "^/api/hub/tickets/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPaccion": "nxtPaccion"
+      },
+      "namedRegex": "^/api/hub/tickets/(?<nxtPaccion>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/blog/[slug]",
+      "regex": "^/blog/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/blog/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/blog/[slug]/opengraph-image",
+      "regex": "^/blog/([^/]+?)/opengraph\\-image(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/blog/(?<nxtPslug>[^/]+?)/opengraph\\-image(?:/)?$"
+    },
+    {
+      "page": "/legal/[slug]",
+      "regex": "^/legal/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/legal/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/lineas/[linea]",
+      "regex": "^/lineas/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPlinea": "nxtPlinea"
+      },
+      "namedRegex": "^/lineas/(?<nxtPlinea>[^/]+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/api/hub/contacto",
+      "regex": "^/api/hub/contacto(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/hub/contacto(?:/)?$"
+    },
+    {
+      "page": "/api/hub/evidencia",
+      "regex": "^/api/hub/evidencia(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/hub/evidencia(?:/)?$"
+    },
+    {
+      "page": "/api/hub/libro-reclamaciones",
+      "regex": "^/api/hub/libro\\-reclamaciones(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/hub/libro\\-reclamaciones(?:/)?$"
+    },
+    {
+      "page": "/api/hub/libro-reclamaciones/consulta",
+      "regex": "^/api/hub/libro\\-reclamaciones/consulta(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/hub/libro\\-reclamaciones/consulta(?:/)?$"
+    },
+    {
+      "page": "/api/hub/tickets",
+      "regex": "^/api/hub/tickets(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/hub/tickets(?:/)?$"
+    },
+    {
+      "page": "/api/hub/visita",
+      "regex": "^/api/hub/visita(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/hub/visita(?:/)?$"
+    },
+    {
+      "page": "/apple-icon.png",
+      "regex": "^/apple\\-icon\\.png(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/apple\\-icon\\.png(?:/)?$"
+    },
+    {
+      "page": "/blog",
+      "regex": "^/blog(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/blog(?:/)?$"
+    },
+    {
+      "page": "/catalogos",
+      "regex": "^/catalogos(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/catalogos(?:/)?$"
+    },
+    {
+      "page": "/contacto",
+      "regex": "^/contacto(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/contacto(?:/)?$"
+    },
+    {
+      "page": "/icon.png",
+      "regex": "^/icon\\.png(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/icon\\.png(?:/)?$"
+    },
+    {
+      "page": "/icon.svg",
+      "regex": "^/icon\\.svg(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/icon\\.svg(?:/)?$"
+    },
+    {
+      "page": "/libro-de-reclamaciones",
+      "regex": "^/libro\\-de\\-reclamaciones(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/libro\\-de\\-reclamaciones(?:/)?$"
+    },
+    {
+      "page": "/llms.txt",
+      "regex": "^/llms\\.txt(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/llms\\.txt(?:/)?$"
+    },
+    {
+      "page": "/manifest.webmanifest",
+      "regex": "^/manifest\\.webmanifest(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/manifest\\.webmanifest(?:/)?$"
+    },
+    {
+      "page": "/nosotros",
+      "regex": "^/nosotros(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nosotros(?:/)?$"
+    },
+    {
+      "page": "/robots.txt",
+      "regex": "^/robots\\.txt(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/robots\\.txt(?:/)?$"
+    },
+    {
+      "page": "/sitemap.xml",
+      "regex": "^/sitemap\\.xml(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/sitemap\\.xml(?:/)?$"
+    },
+    {
+      "page": "/tickets",
+      "regex": "^/tickets(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/tickets(?:/)?$"
+    },
+    {
+      "page": "/tickets/seguimiento",
+      "regex": "^/tickets/seguimiento(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/tickets/seguimiento(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}

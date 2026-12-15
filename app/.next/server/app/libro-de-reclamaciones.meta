@@ -1,0 +1,35 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/libro-de-reclamaciones/layout,_N_T_/libro-de-reclamaciones/page,_N_T_/libro-de-reclamaciones"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/_index",
+    "/libro-de-reclamaciones/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 0,
+    "slots": {
+      "children": {
+        "hints": 64,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/851e9ab72592358501c41fc0edbf2cbe767bdefbc4c675dde0c78d37cffa80ed/$/libro-de-reclamaciones",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/libro-de-reclamaciones/page"
+    },
+    "isFallback": false
+  }
+}

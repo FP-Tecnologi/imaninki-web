@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+
+Host: https://imaninki.com
+Sitemap: https://imaninki.com/sitemap.xml
